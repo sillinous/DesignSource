@@ -1,0 +1,5 @@
+{
+  "name": "Lux - AI Design Studio",
+  "description": "A high-fidelity UI/UX design generator powered by Gemini. Create trending, Awwwards-worthy web components and layouts using AI-driven Tailwind CSS generation.",
+  "requestFramePermissions": []
+}
