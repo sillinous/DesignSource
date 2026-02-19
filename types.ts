@@ -4,6 +4,22 @@ export enum View {
   HISTORY = 'HISTORY'
 }
 
+export enum GlobalStyle {
+  DEFAULT = 'DEFAULT',
+  GLASSMORPHISM = 'GLASSMORPHISM',
+  NEO_BRUTALISM = 'NEO_BRUTALISM',
+  NEUMORPHISM = 'NEUMORPHISM',
+  MINIMALIST = 'MINIMALIST'
+}
+
+export type CodeFormat = 'html' | 'react' | 'native' | 'svg';
+
+export interface Breakpoints {
+  mobile: number;
+  tablet: number;
+  desktop: number;
+}
+
 export interface GeneratedDesign {
   id: string;
   prompt: string;
@@ -11,6 +27,8 @@ export interface GeneratedDesign {
   timestamp: number;
   model: string;
   category?: string;
+  style?: GlobalStyle;
+  breakpoints?: Breakpoints;
 }
 
 export interface InspirationItem {

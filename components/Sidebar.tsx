@@ -1,17 +1,27 @@
 import React from 'react';
-import { LayoutDashboard, Palette, History, Sparkles } from 'lucide-react';
-import { View } from '../types';
+import { LayoutDashboard, Palette, History, Sparkles, Box, Boxes, Layers, Square, Maximize } from 'lucide-react';
+import { View, GlobalStyle } from '../types';
 
 interface SidebarProps {
   currentView: View;
   onChangeView: (view: View) => void;
+  activeStyle: GlobalStyle;
+  onStyleChange: (style: GlobalStyle) => void;
 }
 
-export const Sidebar: React.FC<SidebarProps> = ({ currentView, onChangeView }) => {
+export const Sidebar: React.FC<SidebarProps> = ({ currentView, onChangeView, activeStyle, onStyleChange }) => {
   const navItems = [
     { view: View.GENERATOR, icon: Sparkles, label: 'Generator' },
     { view: View.GALLERY, icon: LayoutDashboard, label: 'Inspiration' },
     { view: View.HISTORY, icon: History, label: 'History' },
+  ];
+
+  const styles = [
+    { id: GlobalStyle.DEFAULT, label: 'Modern', icon: Box },
+    { id: GlobalStyle.GLASSMORPHISM, label: 'Glass', icon: Boxes },
+    { id: GlobalStyle.NEO_BRUTALISM, label: 'Brutal', icon: Square },
+    { id: GlobalStyle.NEUMORPHISM, label: 'Neumorph', icon: Layers },
+    { id: GlobalStyle.MINIMALIST, label: 'Minimal', icon: Maximize },
   ];
 
   return (
@@ -25,21 +35,47 @@ export const Sidebar: React.FC<SidebarProps> = ({ currentView, onChangeView }) =
         </span>
       </div>
 
-      <nav className="flex-1 px-4 py-6 space-y-2">
-        {navItems.map((item) => (
-          <button
-            key={item.view}
-            onClick={() => onChangeView(item.view)}
-            className={`w-full flex items-center gap-3 px-3 py-3 rounded-xl transition-all duration-200 group ${
-              currentView === item.view
-                ? 'bg-zinc-800 text-white shadow-inner'
-                : 'text-zinc-500 hover:bg-zinc-800/50 hover:text-zinc-300'
-            }`}
-          >
-            <item.icon className={`w-5 h-5 ${currentView === item.view ? 'text-violet-400' : 'group-hover:text-zinc-300'}`} />
-            <span className="hidden lg:block font-medium">{item.label}</span>
-          </button>
-        ))}
+      <nav className="flex-1 px-4 py-6 space-y-8 overflow-y-auto no-scrollbar">
+        <div>
+          <p className="text-[10px] font-bold text-zinc-600 uppercase tracking-widest px-3 mb-3 hidden lg:block">Views</p>
+          <div className="space-y-1">
+            {navItems.map((item) => (
+              <button
+                key={item.view}
+                onClick={() => onChangeView(item.view)}
+                className={`w-full flex items-center gap-3 px-3 py-3 rounded-xl transition-all duration-200 group ${
+                  currentView === item.view
+                    ? 'bg-zinc-800 text-white shadow-inner'
+                    : 'text-zinc-500 hover:bg-zinc-800/50 hover:text-zinc-300'
+                }`}
+              >
+                <item.icon className={`w-5 h-5 ${currentView === item.view ? 'text-violet-400' : 'group-hover:text-zinc-300'}`} />
+                <span className="hidden lg:block font-medium">{item.label}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div>
+          <p className="text-[10px] font-bold text-zinc-600 uppercase tracking-widest px-3 mb-3 hidden lg:block">Global Aesthetic</p>
+          <div className="space-y-1">
+            {styles.map((style) => (
+              <button
+                key={style.id}
+                onClick={() => onStyleChange(style.id)}
+                title={style.label}
+                className={`w-full flex items-center gap-3 px-3 py-3 rounded-xl transition-all duration-200 group ${
+                  activeStyle === style.id
+                    ? 'bg-violet-600/10 text-violet-400 border border-violet-500/20'
+                    : 'text-zinc-500 hover:bg-zinc-800/50 hover:text-zinc-300 border border-transparent'
+                }`}
+              >
+                <style.icon className={`w-5 h-5 ${activeStyle === style.id ? 'text-violet-400' : 'group-hover:text-zinc-300'}`} />
+                <span className="hidden lg:block font-medium">{style.label}</span>
+              </button>
+            ))}
+          </div>
+        </div>
       </nav>
 
       <div className="p-4 border-t border-zinc-800 hidden lg:block">
